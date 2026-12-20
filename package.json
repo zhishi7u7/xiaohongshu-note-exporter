@@ -1,0 +1,33 @@
+{
+  "name": "dsh-xhs-digest",
+  "version": "0.1.0",
+  "description": "小红书笔记总结技能 for DeepSeek Harness：把导出的小红书 md（正文/图片/全量评论）读成带阶段性小结、计数可核查的总结报告。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "skills",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "xiaohongshu",
+    "xhs",
+    "skill"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
