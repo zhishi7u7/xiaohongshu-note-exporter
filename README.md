@@ -30,11 +30,11 @@
 
 ## 配套技能（可选）
 
-把 `dsh-xhs-digest` 装进 DeepSeek Harness 的 desktop profile：
+把 `xhs-note-exporter` 装进 DeepSeek Harness 的 desktop profile：
 
 ```sh
-cp -R dsh-xhs-digest ~/.dsh/profiles/desktop/node_modules/
-# 在 profile package.json 的 dependencies 与 dsh.profile.bundles 中加入 dsh-xhs-digest
+cp -R xhs-note-exporter ~/.dsh/profiles/desktop/node_modules/
+# 在 profile package.json 的 dependencies 与 dsh.profile.bundles 中加入 xhs-note-exporter
 ```
 
 之后在会话里说「总结我存的小红书笔记」即可触发。技能强制：不许抽样、必须给「N/M 条」计数、引用带作者与时间、每阶段写含数字的小结。
@@ -50,20 +50,22 @@ cp -R dsh-xhs-digest ~/.dsh/profiles/desktop/node_modules/
 ├── cordis.patch.yml                           # DSH 插件补丁
 ├── lib/index.js                               # DSH 技能注册
 ├── skills/xhs-note-reader/SKILL.md            # 技能本体
-└── publish.sh                                 # 一键推送到 GitHub
+├── publish.sh                                 # 首次发布脚本（参考）
+├── LICENSE                                    # MIT
+└── .gitignore
 ```
 
 ## 开发
 
 ```sh
-git clone https://github.com/zhishi7u7/dsh-xhs-digest.git
-cd dsh-xhs-digest
+git clone https://github.com/zhishi7u7/xiaohongshu-note-exporter.git
+cd xiaohongshu-note-exporter
 ```
 
 改完技能内容后，把目录同步进 profile 并重启 DSH 即可生效：
 
 ```sh
-cp -R . ~/.dsh/profiles/desktop/node_modules/dsh-xhs-digest/
+cp -R . ~/.dsh/profiles/desktop/node_modules/xhs-note-exporter/
 ```
 
 `publish.sh` 是首次发布用的一次性脚本，保留作参考。

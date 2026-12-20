@@ -7,7 +7,7 @@ if [ -z "$USER_NAME" ]; then
   exit 1
 fi
 
-REPO="dsh-xhs-digest"
+REPO="xhs-note-exporter"
 echo "==> 检查 gh 登录状态"
 gh auth status >/dev/null 2>&1 || { echo "请先运行 gh auth login"; exit 1; }
 

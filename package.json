@@ -1,5 +1,5 @@
 {
-  "name": "dsh-xhs-digest",
+  "name": "xhs-note-exporter",
   "version": "0.1.0",
   "description": "小红书笔记总结技能 for DeepSeek Harness：把导出的小红书 md（正文/图片/全量评论）读成带阶段性小结、计数可核查的总结报告。",
   "type": "module",

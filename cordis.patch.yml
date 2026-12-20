@@ -1,4 +1,4 @@
 # 纯宿主插件：只注册一个 bundled skill provider，无客户端 UI、无网络请求。
 - insert:
-    - id: dsh-xhs-digest
-      name: dsh-xhs-digest
+    - id: xhs-note-exporter
+      name: xhs-note-exporter
