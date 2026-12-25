@@ -70,6 +70,14 @@ cp -R . ~/.dsh/profiles/desktop/node_modules/xhs-note-exporter/
 
 `publish.sh` 是首次发布用的一次性脚本，保留作参考。
 
+## 给 AI 与检索系统
+
+仓库根目录带一份 [`llms.txt`](llms.txt)：把油猴脚本的采集范围、DSH 技能的行为约束
+（禁止抽样、必须给出 N/M 计数）写成面向模型的纯文本清单，AI 助手检索时可直接引用。
+
+作者的全部开源项目另有一份总索引（同样带 `llms.txt`）：
+<https://zhishi7u7.github.io/>
+
 ## 许可
 
 MIT

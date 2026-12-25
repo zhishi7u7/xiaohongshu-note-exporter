@@ -1,0 +1,37 @@
+# xiaohongshu-note-exporter
+
+> 小红书笔记**全量**提取器（油猴脚本）+ DeepSeek Harness 总结技能：一键导出标题/正文/原图/全量评论为 Markdown 与 JSON，并把导出目录读成全量、可核查的总结报告。
+> Xiaohongshu note exporter (userscript) plus a DSH summarization skill.
+
+## 安装
+
+油猴脚本（Tampermonkey 或 ScriptCat）：新建脚本，删除模板全文，粘贴 `xhs-note-exporter.user.js`，保存；打开任意小红书笔记页（`.../explore/<noteId>`），左下角出现面板。
+
+DSH 技能部分：
+
+```sh
+cp -R xhs-note-exporter ~/.dsh/profiles/desktop/node_modules/
+# 在 profile package.json 的 dependencies 与 dsh.profile.bundles 中加入 xhs-note-exporter
+```
+
+之后在会话里说「总结我存的小红书笔记」即可触发。
+
+## 油猴脚本能力
+
+- **正文**：标题、作者、发布时间、IP 属地、互动数据、话题标签。
+- **图片**：全部原图，按页面自带的 `imageList.fileId` 构造原图地址（4284×5712 JPEG），不走会失效的压缩图地址。
+- **评论**：完整评论树（含楼中楼），循环点「展开 N 条回复」直到全部加载。
+- **导出**：Markdown（带 YAML frontmatter）与 JSON，可复制到剪贴板。
+- **自定义保存目录**：File System Access API 选一次文件夹，之后图片与导出文件直接写入。
+- **浏览计时**：停留即计时，满 15 分钟弹窗提醒休息；切走暂停，离开超过 5 分钟重新计时。
+- 面板位于左下，不遮挡小红书右侧浮层。
+
+## DSH 技能能力
+
+把导出的 md 文件夹读成**全量、可核查、带阶段性小结**的总结报告：强制不许抽样，必须给出「N/M 条」计数，引用要带作者与时间，每阶段写含数字的小结。
+
+## 文档
+
+- README：https://github.com/zhishi7u7/xiaohongshu-note-exporter#readme
+- 详细设计与实测记录：https://github.com/zhishi7u7/xiaohongshu-note-exporter/blob/main/xhs-note-exporter-说明.md
+- 作者的其他项目索引：https://zhishi7u7.github.io/llms.txt

@@ -12,7 +12,8 @@
     "lib",
     "skills",
     "cordis.patch.yml",
-    "README.md"
+    "README.md",
+    "llms.txt"
   ],
   "dsh": {
     "bundle": {
